@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeSprint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="site-header" aria-label="TypeSprint overview">
+            <div>
+                <p class="eyebrow">Typing speed test</p>
+                <h1>TypeSprint</h1>
+            </div>
+
+            <div class="header-actions" aria-label="App preferences">
+                <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle typing sounds">
+                    <span aria-hidden="true">Sound</span>
+                </button>
+                <button class="icon-button" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch theme">
+                    <span aria-hidden="true">Theme</span>
+                </button>
+            </div>
+        </header>
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h2>⌨️ Master Your Typing Skills</h2>
+
+        <p>
+            Improve your typing speed, build accuracy, unlock achievements,
+            and track your progress every day.
+        </p>
+
+        <button id="startTestBtn" class="hero-btn">
+            🚀 Start Test
+        </button>
+
+    </div>
+
+    <div class="hero-cards">
+
+        <div class="hero-card">
+            <h3>⚡ Live WPM</h3>
+            <p>Real-time speed tracking</p>
+        </div>
+
+        <div class="hero-card">
+            <h3>🎯 Accuracy</h3>
+            <p>Character-by-character analysis</p>
+        </div>
+
+        <div class="hero-card">
+            <h3>🔥 Daily Streak</h3>
+            <p>Stay consistent every day</p>
+        </div>
+
+        <div class="hero-card">
+            <h3>🏆 Achievements</h3>
+            <p>Unlock badges while improving</p>
+        </div>
+
+    </div>
+
+</section>
+        <main class="layout">
+            <section class="typing-panel" aria-labelledby="typingTitle">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Sprint arena</p>
+                        <h2 id="typingTitle">Start typing when ready</h2>
+                    </div>
+                    <button id="restartBtn" class="secondary-button" type="button">Restart</button>
+                </div>
+
+                <div class="controls-grid" aria-label="Test settings">
+                    <label class="control">
+                        <span>Difficulty</span>
+                        <select id="difficultySelect">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </label>
+
+                    <label class="control">
+                        <span>Timer</span>
+                        <select id="timerSelect">
+                            <option value="15">15 seconds</option>
+                            <option value="30">30 seconds</option>
+                            <option value="60" selected>60 seconds</option>
+                            <option value="120">120 seconds</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="progress-wrap" aria-label="Typing progress">
+                    <div class="progress-meta">
+                        <span>Progress</span>
+                        <strong id="progressText">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="paragraph" id="paragraph" aria-label="Text to type"></div>
+
+                <label class="sr-only" for="typingInput">Type the displayed paragraph</label>
+                <textarea id="typingInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type the paragraph here..."></textarea>
+
+                <div class="stats primary-stats" aria-label="Primary typing statistics">
+                    <article>
+                        <strong id="time">60</strong>
+                        <span>Time</span>
+                    </article>
+                    <article>
+                        <strong id="wpm">0</strong>
+                        <span>WPM</span>
+                    </article>
+                    <article>
+                        <strong id="accuracy">100%</strong>
+                        <span>Accuracy</span>
+                    </article>
+                    <article>
+                        <strong id="mistakes">0</strong>
+                        <span>Mistakes</span>
+                    </article>
+                </div>
+
+                <div class="stats detail-stats" aria-label="Detailed typing statistics">
+                    <article>
+                        <strong id="charactersTyped">0</strong>
+                        <span>Characters</span>
+                    </article>
+                    <article>
+                        <strong id="correctCharacters">0</strong>
+                        <span>Correct</span>
+                    </article>
+                    <article>
+                        <strong id="incorrectCharacters">0</strong>
+                        <span>Incorrect</span>
+                    </article>
+                    <article>
+                        <strong id="wordsTyped">0</strong>
+                        <span>Words</span>
+                    </article>
+                    <article>
+                        <strong id="elapsedTime">0s</strong>
+                        <span>Elapsed</span>
+                    </article>
+                </div>
+            </section>
+
+            <aside class="dashboard" aria-label="Progress dashboard">
+                <section class="card streak-card">
+                    <div>
+                        <span class="label">Current streak</span>
+                        <strong><span id="streak">0</span> days</strong>
+                    </div>
+                    <div>
+                        <span class="label">Freezes</span>
+                        <strong id="freeze">1</strong>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-title">
+                        <h2>Personal best</h2>
+                    </div>
+                    <div class="best-grid">
+                        <div>
+                            <span class="label">WPM</span>
+                            <strong id="bestWpm">0</strong>
+                        </div>
+                        <div>
+                            <span class="label">Accuracy</span>
+                            <strong id="bestAccuracy">0%</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-title">
+                        <h2>Achievements</h2>
+                    </div>
+                    <div id="achievements" class="badges" aria-live="polite"></div>
+                </section>
+
+                <section class="card">
+                    <div class="card-title">
+                        <h2>Leaderboard</h2>
+                    </div>
+                    <ol id="leaderboard" class="rank-list"></ol>
+                </section>
+            </aside>
+        </main>
+
+        <section class="history-section" aria-labelledby="historyTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Recent runs</p>
+                    <h2 id="historyTitle">Typing history</h2>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">WPM</th>
+                            <th scope="col">Accuracy</th>
+                            <th scope="col">Mistakes</th>
+                            <th scope="col">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" aria-hidden="true">
+        <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+        <div class="popup-content">
+            <p class="eyebrow">Sprint complete</p>
+            <h2 id="popupTitle">Nice run</h2>
+            <div class="result-grid">
+                <div><span>WPM</span><strong id="finalWpm">0</strong></div>
+                <div><span>Accuracy</span><strong id="finalAccuracy">0%</strong></div>
+                <div><span>Time</span><strong><span id="finalTime">0</span>s</strong></div>
+            </div>
+            <button id="popupRestartBtn" type="button">Try again</button>
+        </div>
+    </div>
+
+    <div id="srStatus" class="sr-only" aria-live="polite"></div>
+
+    <script src="data/paragraphs.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/statistics.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/streak.js"></script>
+    <script src="js/popup.js"></script>
+    <script src="js/typing.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
